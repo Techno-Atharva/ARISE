@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="executive">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>ARISE OS</title>
+
+  <!-- PWA & Mobile Meta Tags -->
+  <meta name="theme-color" content="#F1EDE6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="application-name" content="ARISE" />
+
+  <!-- Purple Flame Crest Favicon -->
+  <link rel="icon" type="image/svg+xml" id="dynamic-favicon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAzMDUwYSIgcng9IjE4Ii8+PHBhdGggZD0iTTUwIDggQzYwIDIyIDc4IDI4IDgwIDQ4IEM4MiA2NCA3MCA4MiA1MCA5NCBDMzAgODIgMTggNjQgMjAgNDggQzIyIDI4IDQwIDIyIDUwIDggWiIgZmlsbD0iI2E4NTVmNyIgb3BhY2l0eT0iMC45Ii8+PHBhdGggZD0iTTUwIDE0IEM1NiAyOCA3MCAzNCA3NCA1MCBDNzggNjYgNjggODAgNTAgOTAgQzMyIDgwIDIyIDY2IDI2IDUwIEMzMCAzNCA0NCAyOCA1MCAxNCBaIiBmaWxsPSIjYzBhOGZkIi8+PHBvbHlnb24gcG9pbnRzPSI1MCwzMiA1OCw1MCA1MCw3MCA0Miw1MCIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik0zNiA1MiBRNDQgNTYgNDggNjYgUTQyIDY0IDM2IDUyIFoiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNNjQgNTIgUTU2IDU2IDUyIDY2IFE1OCA2NCA2NCA1MiBaIiBmaWxsPSIjZmZmZmZmIi8+PC9zdmc+" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Supabase JS Client SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Particle / VFX Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Hidden File Pickers -->
+  <input type="file" id="avatar-file-picker" accept="image/*" style="display:none;" onchange="handleAvatarFileUpload(event)">
+  <input type="file" id="boss-file-picker" accept="image/*" style="display:none;" onchange="handleBossFileUpload(event)">
+  <input type="file" id="import-file-input" style="display:none" onchange="importSaveData(event)">
+
+  <!-- REAL-TIME NOTIFICATION TOAST NOTIFIER -->
+  <div id="live-notification-toast" class="live-toast-bar">
+    <span id="toast-icon">📢</span>
+    <div id="toast-message" class="toast-text">System Initialized.</div>
+    <button class="toast-close" onclick="dismissToast()">✕</button>
+  </div>
+
+  <!-- 20-SECOND EMERGENCY FOCUS OVERLAY -->
+  <div class="siren-overlay" id="siren-alert-overlay">
+    <div class="siren-title" id="siren-title-text">⚠️ SYSTEM ALERT: HIGH-FOCUS SPRINT ACTIVE</div>
+    <div style="font-size:1rem; color:#fff; font-weight:600;" id="siren-subtitle-text">Initiate distraction-free deep execution block</div>
+    <div class="siren-countdown" id="siren-countdown-digits">20</div>
+    <div style="color:var(--gold); font-size:0.85rem; font-weight:700;" id="siren-hint-text">Loading Challenge...Prepare for direct execution!</div>
+  </div>
+
+  <!-- APPLICATION SHELL WITH COLLAPSIBLE SIDEBAR -->
+  <div class="app-layout-shell" id="app-shell">
+
+    <!-- COLLAPSIBLE LEFT SIDEBAR -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <!-- SIDEBAR BRAND & IDENTITY -->
+      <div class="sidebar-top">
+        <div class="sidebar-brand-row">
+          <div class="logo-icon-wrapper" onclick="toggleSidebarCollapse()" title="Toggle Sidebar">
+            <img src="logo.png" id="sidebar-brand-logo-img" class="brand-crest-img" alt="ARISE Crest" onerror="this.style.display='none'; document.getElementById('sidebar-brand-logo-svg').style.display='block';">
+            <svg id="sidebar-brand-logo-svg" class="brand-crest-svg" style="display:none;" viewBox="0 0 100 100">
+              <rect width="100" height="100" fill="#0c0714" rx="16"/>
+              <path d="M50 8 C60 22 78 28 80 48 C82 64 70 82 50 94 C30 82 18 64 20 48 C22 28 40 22 50 8 Z" fill="#9333ea" opacity="0.9"/>
+              <path d="M50 14 C56 28 70 34 74 50 C78 66 68 80 50 90 C32 80 22 66 26 50 C30 34 44 28 50 14 Z" fill="#c084fc"/>
+              <polygon points="50,30 58,50 50,70 42,50" fill="#ffffff"/>
+              <path d="M35 50 Q43 55 48 65 Q42 63 35 50 Z" fill="#ffffff"/>
+              <path d="M65 50 Q57 55 52 65 Q58 63 65 50 Z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="brand-text-col">
+            <div class="sidebar-brand-title" id="sidebar-brand-title">ARISE OS</div>
+            <div class="sidebar-brand-sub" id="sidebar-brand-tagline">Academic & Performance OS</div>
+          </div>
+          <button class="sidebar-collapse-btn" onclick="toggleSidebarCollapse()" title="Collapse Sidebar">
+            <span id="collapse-icon">◀</span>
+          </button>
+        </div>
+
+        <!-- USER IDENTITY MINI CARD -->
+        <div class="sidebar-user-card" onclick="openAuthModal()" title="Click to edit profile or switch identity">
+          <div class="user-avatar-mini" id="sidebar-avatar-slot">
+            <div class="compact-avatar-mini" id="sidebar-avatar-img"></div>
+          </div>
+          <div class="user-meta-col">
+            <div class="user-name-line">
+              <span id="sidebar-display-name">New Hunter</span>
+              <span class="user-role-badge" id="sidebar-role-badge">STUDENT</span>
+            </div>
+            <div class="user-hunter-id-row">
+              <span class="user-id-code" id="sidebar-hunter-id">INITIALIZING...</span>
+              <button class="btn-copy-id" onclick="event.stopPropagation(); copyHunterID()" title="Copy User ID">📋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR PRIMARY NAVIGATION -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">OPERATIONS</div>
+        <button class="nav-item active" data-view="workspace" onclick="switchView('workspace')">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">Workspace / Hub</span>
+        </button>
+        <button class="nav-item" data-view="academics" onclick="switchView('academics')">
+          <span class="nav-icon">🎓</span>
+          <span class="nav-label">Academics & Exam Lab</span>
+          <span class="nav-pill-badge" id="badge-exam-days">0d</span>
+        </button>
+        <button class="nav-item" data-view="performance" onclick="switchView('performance')">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Performance Radar</span>
+        </button>
+        <button class="nav-item" data-view="community" onclick="switchView('community')">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">Community & Clans</span>
+          <span class="nav-pill-badge" id="badge-friend-requests" style="display:none; background:var(--crimson); color:#fff;">0</span>
+        </button>
+        <button class="nav-item" data-view="announcements" onclick="switchView('announcements')">
+          <span class="nav-icon">📢</span>
+          <span class="nav-label">Announcements</span>
+          <span class="nav-pill-badge" id="badge-announcements" style="display:none; background:var(--gold); color:#000; font-weight:800;">0</span>
+        </button>
+
+        <div class="nav-section-label">PROGRESSION</div>
+        <button class="nav-item" data-view="milestones" onclick="switchView('milestones')">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-label">Milestones & Vault</span>
+        </button>
+        <button class="nav-item" data-view="journal" onclick="switchView('journal')">
+          <span class="nav-icon">✍️</span>
+          <span class="nav-label">Daily Notes & Review</span>
+        </button>
+        <button class="nav-item" data-view="playbook" onclick="switchView('playbook')">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label">System Playbook</span>
+        </button>
+        <button class="nav-item teacher-nav-item" data-view="teacher" id="nav-teacher-portal" onclick="switchView('teacher')">
+          <span class="nav-icon">👨‍🏫</span>
+          <span class="nav-label">Teacher Portal</span>
+          <span class="nav-pill-badge tag-portal">PORTAL</span>
+        </button>
+      </nav>
+
+      <!-- SIDEBAR BOTTOM TACTICAL CONTROLS -->
+      <div class="sidebar-bottom">
+        <div class="sidebar-actions-grid">
+          <button class="sidebar-action-btn" id="sidebar-theme-btn" onclick="toggleThemeMode()" title="Toggle Theme (Executive vs Arcade)">
+            <span>👔</span> <span class="action-text">Style: Executive</span>
+          </button>
+          <button class="sidebar-action-btn" id="sidebar-sound-btn" onclick="toggleSound()" title="Toggle Audio Synthesizer">
+            <span>🔊</span> <span class="action-text">Sound: ON</span>
+          </button>
+          <button class="sidebar-action-btn" id="sidebar-stealth-btn" onclick="toggleStealthMode()" title="Focus Mode Isolation">
+            <span>👁️</span> <span class="action-text">Focus View</span>
+          </button>
+          <button class="sidebar-action-btn" id="sidebar-auth-btn" onclick="openAuthModal()" title="Cloud Account & Switcher">
+            <span>☁️</span> <span class="action-text" id="auth-btn-label">Account</span>
+          </button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button class="btn-dev-sidebar" onclick="openDeveloperDossier()">
+            <span>✨</span> ABOUT DEVELOPER
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN APP CANVAS / CONTENT WRAPPER -->
+    <main class="main-content-area">
+
+      <!-- TOP STICKY COMMAND BAR -->
+      <header class="top-command-bar">
+        <div class="bar-left-group">
+          <button class="mobile-hamburger-btn" onclick="toggleSidebarMobile()" title="Open Navigation Menu">
+            ☰
+          </button>
+          <div class="active-view-meta">
+            <span class="view-tagline" id="top-view-section">OPERATIONS //</span>
+            <h2 class="view-title" id="top-view-title">WORKSPACE & DAILY HUB</h2>
+          </div>
+        </div>
+
+        <!-- DYNAMIC TOP CHIPS (EXAM COUNTDOWN + STUDY HOURS + UNDO) -->
+        <div class="bar-center-chips">
+          <!-- LIVE TARGET EXAM COUNTDOWN BANNER PILL -->
+          <div class="top-meta-chip target-exam-pill" onclick="openTargetExamModal()" title="Click to configure Target Exam & Date">
+            <span class="chip-icon">🎯</span>
+            <span class="chip-content">
+              <strong id="top-exam-name">Target Exam</strong>: 
+              <span id="top-exam-countdown" style="color:var(--crimson); font-weight:800;">Set Date</span>
+            </span>
+            <span class="chip-action-hint">✏️</span>
+          </div>
+
+          <!-- STUDY HOURS STOPWATCH CHIP -->
+          <div class="top-meta-chip study-time-chip" title="Accumulated Deep Focus & Study Time Today">
+            <span class="chip-icon">⏱️</span>
+            <span class="chip-content">
+              Study Time: <strong id="top-study-hours">0.0h</strong> / <span id="top-study-goal">6.0h Goal</span>
+            </span>
+          </div>
+
+          <!-- 24-HOUR UNDO SLOT -->
+          <span id="undo-reset-container"></span>
+        </div>
+
+        <!-- TOP BAR RIGHT ACTIONS -->
+        <div class="bar-right-actions">
+          <button class="btn-tactical primary" onclick="openShareModal()" title="Generate Official High-DPI Victory Card">
+            📸 Victory Card
+          </button>
+          <button class="btn-tactical" onclick="openSuddenQuestManager()" title="Manage 48-Hour Sprint Pool">
+            ⚡ Sprint Pool
+          </button>
+          <button class="btn-tactical" id="btn-stealth-toggle" onclick="toggleStealthMode()" title="Toggle Focus Mode">
+            👁️ Focus View
+          </button>
+          <button class="btn-tactical" onclick="openFeedbackModal()" title="Submit Feedback">
+            ✉️ Feedback
+          </button>
+          <button class="btn-tactical icon-only" onclick="exportSaveData()" title="Backup / Export Save JSON">💾</button>
+          <button class="btn-tactical icon-only" onclick="document.getElementById('import-file-input').click()" title="Restore / Import Save JSON">📂</button>
+        </div>
+      </header>
+
+      <!-- VIEW PANES CONTAINER (PRESERVES STATE & DOM TREE) -->
+      <div class="view-panes-wrapper">
+
+        <!-- ===================================================================
+             VIEW 1: WORKSPACE / HUB
+             =================================================================== -->
+        <section id="view-workspace" class="app-view-pane active">
+
+          <!-- LIVE TARGET EXAM INTERACTIVE HERO BANNER -->
+          <div class="exam-hero-banner" id="exam-hero-banner" onclick="openTargetExamModal()">
+            <div class="banner-left">
+              <div class="banner-badge">🎯 TARGET ACADEMIC MILESTONE</div>
+              <div class="banner-exam-title" id="banner-exam-title">TARGET EXAMINATION</div>
+              <div class="banner-quote" id="banner-exam-quote">"Consistent daily execution transforms pressure into triumph."</div>
+            </div>
+            <div class="banner-right">
+              <div class="countdown-digits-wrapper">
+                <span class="countdown-num" id="banner-countdown-days">000</span>
+                <span class="countdown-unit">DAYS LEFT</span>
+              </div>
+              <button class="btn-banner-edit" onclick="event.stopPropagation(); openTargetExamModal()">
+                Set Your Target ⚙️
+              </button>
+            </div>
+          </div>
+
+          <!-- DUAL COMMAND HUD DECKS -->
+          <section class="top-command-grid">
+            
+            <!-- HERO DECK -->
+            <div class="compact-deck hunter-deck">
+              <div class="deck-top-row">
+                <div class="avatar-wrapper" onclick="openAvatarChoice()" title="Click to upload custom badge or photo">
+                  <div class="compact-avatar" id="avatar-display"></div>
+                  <span class="avatar-hover-tip">CUSTOM</span>
+                </div>
+                <div class="deck-info">
+                  <div class="deck-title-row">
+                    <h1 class="deck-title" id="hunter-name-display">Daily Performance Overview</h1>
+                  </div>
+                  <div class="meta-tags-row">
+                    <span class="rank-pill" id="rank-title">Tier 1 • Consistent</span>
+                    <span class="protocol-tag">
+                      <span id="label-cycle-prefix">Week</span> <strong id="hud-floor-num">01</strong> <span id="label-timeline-sep">·</span> 
+                      <span id="arc-timeline-tag" style="color:var(--gold);">Day 1</span>
+                    </span>
+                    <button class="pill-shield" id="shield-indicator" onclick="triggerShieldActivation()" title="Click to activate streak freeze protection for today">
+                      🛡️ <span id="shield-count">1</span> Shield <span id="shield-status-text">(Click to Guard)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PROGRESSION XP -->
+              <div class="gauge-section">
+                <div class="gauge-labels">
+                  <span style="display:flex; align-items:center;">
+                    <span id="label-xp-heading">WEEKLY GOAL PROGRESS</span>
+                    <button class="btn-xp-reset" onclick="resetXPBarOnly()" title="Reset progression XP bar only">🔄 Reset Bar</button>
+                  </span>
+                  <span><strong id="lvl-display">Level 1</strong> (<span id="xp-text">0 / 300 pts</span>)</span>
+                </div>
+                <div class="gauge-track">
+                  <div class="gauge-fill xp-color" id="xp-bar" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- MANA / STAMINA ENGINE -->
+              <div class="gauge-section">
+                <div class="gauge-labels">
+                  <span style="display:flex; align-items:center; gap:4px;">
+                    ⚡ <span id="label-mana-heading">DAILY ENERGY LEVEL</span>
+                    <button class="mini-tag-btn" onclick="replenishMana(25)" title="Drink Water / Hydrate (+25%)">💧 +25%</button>
+                    <button class="mini-tag-btn" onclick="replenishMana(100)" title="Full Sleep Recovery">+Full Sleep</button>
+                  </span>
+                  <span><strong id="mana-text" style="color:var(--mana-blue);">100% Energy</strong></span>
+                </div>
+                <div class="gauge-track">
+                  <div class="gauge-fill mana-color" id="mana-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <!-- BOTTOM MINI STATS -->
+              <div class="deck-bottom-chips">
+                <div class="mini-chip"><span class="chip-lbl" id="lbl-stat-streak">Active Streak</span><span class="chip-val" id="streak-val">0</span></div>
+                <div class="mini-chip"><span class="chip-lbl" id="lbl-stat-done">Tasks Completed</span><span class="chip-val" id="completed-val">0</span></div>
+                <div class="mini-chip"><span class="chip-lbl" id="lbl-stat-xp">Performance Score</span><span class="chip-val" id="lifetime-val">0</span></div>
+                <div class="mini-chip"><span class="chip-lbl">Study Hrs</span><span class="chip-val" id="hud-study-val" style="color:var(--emerald);">0.0h</span></div>
+              </div>
+            </div>
+
+            <!-- BOSS / OBSTACLE DECK -->
+            <div class="compact-deck boss-deck" id="boss-deck-container">
+              <div class="deck-top-row">
+                <div class="avatar-wrapper" onclick="openBossChoice()" title="Click to custom target image">
+                  <div class="compact-avatar boss-avatar" id="boss-avatar-frame"></div>
+                  <span class="avatar-hover-tip">TARGET</span>
+                </div>
+                <div class="deck-info">
+                  <div class="deck-title-row">
+                    <h2 class="deck-title" id="boss-name-label" style="color:var(--crimson);">WEEKLY OBJECTIVE: OVERCOMING INERTIA</h2>
+                    <span id="boss-hp-label" style="font-size: 0.88rem; font-weight:800; color:var(--crimson);">100% Pending</span>
+                  </div>
+                  <div class="meta-tags-row">
+                    <span class="protocol-tag" id="boss-desc-label">Complete your planned targets and daily habits to clear this week</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gauge-section" style="margin-top:auto;">
+                <div class="gauge-labels">
+                  <span style="color:var(--crimson); font-weight:700;" id="label-boss-heading">WEEKLY COMPLETION BAR</span>
+                  <span style="font-size:0.75rem;">Progress achieved via task completion</span>
+                </div>
+                <div class="gauge-track">
+                  <div class="gauge-fill boss-color" id="boss-hp-bar" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="deck-bottom-chips">
+                <div class="mini-chip objective-banner-chip" id="boss-objective-box">
+                  <span class="chip-lbl" id="lbl-boss-objective" style="color:var(--crimson);">Weekly Milestone</span>
+                  <span class="chip-val objective-val-text" id="boss-objective-text">Complete 100% of weekly targets to bank +300 bonus points</span>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- TASK / BOUNTY SPAWNER -->
+          <section class="bounty-spawner">
+            <div class="spawner-fields">
+              <select id="bounty-day-select" class="custom-select select-day">
+                <option value="mon">📅 Monday</option>
+                <option value="tue">📅 Tuesday</option>
+                <option value="wed">📅 Wednesday</option>
+                <option value="thu">📅 Thursday</option>
+                <option value="fri">📅 Friday</option>
+                <option value="sat">📅 Saturday</option>
+                <option value="sun">📅 Sunday</option>
+              </select>
+              <select id="bounty-tag-select" class="custom-select select-tag">
+                <option value="INT">📚 Deep Work</option>
+                <option value="STR">🏋️ Fitness</option>
+                <option value="AGI">⚡ Execution</option>
+                <option value="VIT">🥗 Health & Sleep</option>
+                <option value="PER">🧠 Review & Focus</option>
+              </select>
+              <input type="text" id="bounty-time-input" placeholder="Time (e.g. 09:00 AM)" class="input-modern input-time" />
+              <input type="text" id="bounty-task-input" placeholder="What goal or study chapter do you want to accomplish?" class="input-modern input-task" onkeydown="if(event.key==='Enter') addCustomBounty();" />
+              <input type="number" id="bounty-xp-input" value="50" min="10" step="10" class="input-modern input-xp" title="Points Value" />
+            </div>
+            <div class="spawner-actions">
+              <button class="btn btn-primary" onclick="addCustomBounty()">+ Add Task</button>
+              <button class="btn btn-secondary" onclick="openPresetModal()">📋 Presets</button>
+              <button class="btn btn-danger" onclick="clearAllScheduleTasks()">🧹 Clear Schedule</button>
+            </div>
+          </section>
+
+          <!-- WORKSPACE SPLIT (TODAY'S PRIORITY TASKS + WEEKLY CALENDAR) -->
+          <div class="workspace-split-layout">
+            <!-- TODAY'S FOCUSED COLUMN -->
+            <div class="workspace-col-today">
+              <div class="card" style="height:100%;">
+                <div class="card-top" style="margin-bottom:8px;">
+                  <div>
+                    <h3 style="font-size:1.1rem;" id="today-header-title">Today's Priority Tasks</h3>
+                    <p style="font-size:0.8rem; color:var(--text-dim);">Execute daily tasks to maintain momentum and clear cycle obstacles.</p>
+                  </div>
+                  <button class="btn-tactical mini-reset" onclick="resetTodayQuests()">🔄 Reset Today</button>
+                </div>
+                <div id="today-container"></div>
+              </div>
+            </div>
+
+            <!-- FULL WEEK RAID / SCHEDULE OVERVIEW -->
+            <div class="workspace-col-week">
+              <div class="card">
+                <div class="card-top" style="margin-bottom:12px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-weight:700; font-size:0.88rem; color:var(--text-main);">TIMELINE INSPECTOR:</span>
+                    <select id="archive-floor-select" class="custom-select" style="padding:4px 8px; font-size:0.8rem;" onchange="switchArchiveFloor(this.value)">
+                      <option value="live">Live Cycle (Active Execution)</option>
+                    </select>
+                  </div>
+                  <div id="archive-status-tag" style="font-size:0.78rem; color:var(--emerald); font-weight:700;">⚡ LIVE EXECUTION SECTOR</div>
+                </div>
+                <div class="days-grid" id="full-week-days-grid"></div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 2: ACADEMICS & EXAM LAB
+             =================================================================== -->
+        <section id="view-academics" class="app-view-pane">
+
+          <!-- ACADEMIC LAB HERO HEADER -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-top">
+              <div>
+                <span class="tag-badge tag-int">EXAM PREPARATION SUITE</span>
+                <h2 style="font-size:1.3rem; margin-top:4px;">🎓 Competitive Exam & Spaced Learning Lab</h2>
+                <p style="font-size:0.84rem; color:var(--text-dim);">Engineered for students, scholars, and exam aspirants (JEE, NEET, UPSC, MCAT, SAT, Law, CFA, Finals).</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openTargetExamModal()">🎯 Edit Target Exam</button>
+            </div>
+          </div>
+
+          <div class="academics-grid-layout">
+            
+            <!-- LEFT: SPACED REPETITION (1-3-7-30 PROTOCOL) STATION -->
+            <div class="academics-col-sr">
+              <div class="card">
+                <div class="card-top">
+                  <div>
+                    <h3 style="font-size:1.1rem; display:flex; align-items:center; gap:8px;">
+                      <span>🔄</span> Spaced Repetition Queue (1-3-7-30)
+                    </h3>
+                    <p style="font-size:0.8rem; color:var(--text-dim);">Counteract the EBBINGHAUS forgetting curve. Review topics at scientific intervals.</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="openAddTopicModal()">+ Queue Topic</button>
+                </div>
+
+                <!-- DUE TODAY SUMMARY BANNER -->
+                <div class="sr-summary-bar">
+                  <div class="sr-stat-item">
+                    <span class="sr-stat-val" id="sr-due-today-count" style="color:var(--crimson);">0</span>
+                    <span class="sr-stat-lbl">Due Today</span>
+                  </div>
+                  <div class="sr-stat-item">
+                    <span class="sr-stat-val" id="sr-active-count">0</span>
+                    <span class="sr-stat-lbl">Active Queue</span>
+                  </div>
+                  <div class="sr-stat-item">
+                    <span class="sr-stat-val" id="sr-mastered-count" style="color:var(--emerald);">0</span>
+                    <span class="sr-stat-lbl">Mastered (30d+)</span>
+                  </div>
+                </div>
+
+                <!-- QUEUED TOPICS LIST -->
+                <div class="sr-topic-list" id="sr-topics-container"></div>
+              </div>
+            </div>
+
+            <!-- RIGHT: MOCK TEST BENCHMARK TRACKER -->
+            <div class="academics-col-mock">
+              <div class="card">
+                <div class="card-top">
+                  <div>
+                    <h3 style="font-size:1.1rem; display:flex; align-items:center; gap:8px;">
+                      <span>📈</span> Mock Test Score & Benchmark Tracker
+                    </h3>
+                    <p style="font-size:0.8rem; color:var(--text-dim);">Log test marks. Scoring ≥80% triggers triumphant fanfare & saves a milestone!</p>
+                  </div>
+                  <button class="btn btn-primary btn-sm" onclick="openLogMockModal()">+ Log Test</button>
+                </div>
+
+                <!-- BENCHMARK QUICK METRICS -->
+                <div class="mock-metrics-row">
+                  <div class="mini-chip">
+                    <span class="chip-lbl">Tests Logged</span>
+                    <span class="chip-val" id="mock-total-tests">0</span>
+                  </div>
+                  <div class="mini-chip">
+                    <span class="chip-lbl">Average Score</span>
+                    <span class="chip-val" id="mock-avg-pct" style="color:var(--emerald);">0%</span>
+                  </div>
+                  <div class="mini-chip">
+                    <span class="chip-lbl">Top Benchmark</span>
+                    <span class="chip-val" id="mock-top-grade" style="color:var(--gold);">N/A</span>
+                  </div>
+                </div>
+
+                <!-- MOCK TEST HISTORY LIST -->
+                <div class="mock-history-list" id="mock-history-container"></div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 3: PERFORMANCE & RADAR
+             =================================================================== -->
+        <section id="view-performance" class="app-view-pane">
+
+          <!-- 7-AXIS COMPETENCY RADAR & ATTRIBUTES -->
+          <div class="analytics-container" style="margin-bottom:16px;">
+            <div class="radar-box">
+              <h3 style="margin-bottom:8px; font-size:1.05rem; text-align:center;" id="radar-title-text">7-AXIS COMPETENCY RADAR</h3>
+              <canvas id="radarChartCanvas" width="380" height="340"></canvas>
+            </div>
+
+            <div class="analytics-meta">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <h3 style="color:var(--text-main); font-size:1rem;">REAL-TIME PERFORMANCE STATS</h3>
+              </div>
+
+              <div class="stat-bars-list">
+                <div class="stat-bar-row">
+                  <div class="stat-bar-labels"><span style="color:#C2410C;" id="lbl-attr-str">Fitness & Physical Health [STR]</span><span id="label-str">0 (PWR 0/10)</span></div>
+                  <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-str" style="background:#C2410C; width:0%;"></div></div>
+                </div>
+                <div class="stat-bar-row">
+                  <div class="stat-bar-labels"><span style="color:#0284c7;" id="lbl-attr-int">Deep Work & Study [INT]</span><span id="label-int">0 (PWR 0/10)</span></div>
+                  <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-int" style="background:#0284c7; width:0%;"></div></div>
+                </div>
+                <div class="stat-bar-row">
+                  <div class="stat-bar-labels"><span style="color:#7c3aed;" id="lbl-attr-agi">Execution Velocity [AGI]</span><span id="label-agi">0 (PWR 0/10)</span></div>
+                  <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-agi" style="background:#7c3aed; width:0%;"></div></div>
+                </div>
+                <div class="stat-bar-row">
+                  <div class="stat-bar-labels"><span style="color:#15803D;" id="lbl-attr-vit">Nutrition, Rest & Sleep [VIT]</span><span id="label-vit">0 (PWR 0/10)</span></div>
+                  <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-vit" style="background:#15803D; width:0%;"></div></div>
+                </div>
+                <div class="stat-bar-row">
+                  <div class="stat-bar-labels"><span style="color:#D97706;" id="lbl-attr-per">Focus & Strategic Review [PER]</span><span id="label-per">0 (PWR 0/10)</span></div>
+                  <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-per" style="background:#D97706; width:0%;"></div></div>
+                </div>
+                <div class="stat-bar-row">
+                  <div class="stat-bar-labels"><span style="color:#A48374;" id="lbl-attr-will">Habit Consistency Rate [WILL]</span><span id="label-will">0%</span></div>
+                  <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-will" style="background:#A48374; width:0%;"></div></div>
+                </div>
+                <div class="stat-bar-row">
+                  <div class="stat-bar-labels"><span style="color:#3A2D28;" id="lbl-attr-sync">Overall Goals Finished [SYNC]</span><span id="label-sync">0%</span></div>
+                  <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-sync" style="background:#3A2D28; width:0%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDY HOURS TRACKER (DAY / WEEK / MONTH) -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-top">
+              <div>
+                <h3 style="font-size:1.05rem;">⏱️ Study Hours Tracker</h3>
+                <p style="font-size:0.78rem; color:var(--text-dim);">Live focus hours tracked across today, this week, and this month (auto-resets daily at midnight).</p>
+              </div>
+              <span class="tag-badge tag-int">DAILY GOAL: <span id="perf-study-goal">6 hrs</span></span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-top:10px;">
+              <div class="mini-chip">
+                <span class="chip-lbl">TODAY'S FOCUS</span>
+                <span class="chip-val" id="perf-study-today" style="color:var(--emerald);">0.0h</span>
+              </div>
+              <div class="mini-chip">
+                <span class="chip-lbl">THIS WEEK</span>
+                <span class="chip-val" id="perf-study-week" style="color:var(--mana-blue);">0.0h</span>
+              </div>
+              <div class="mini-chip">
+                <span class="chip-lbl">THIS MONTH</span>
+                <span class="chip-val" id="perf-study-month" style="color:var(--gold);">0.0h</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAILY HABIT MATRIX -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="matrix-edit-bar">
+              <div>
+                <h3 style="font-size:1.05rem;" id="matrix-header-title">🛡️ NON-NEGOTIABLE DAILY HABIT MATRIX</h3>
+                <p style="color:var(--text-dim); font-size:0.78rem;">Standards that MUST be met every single day. Click habit text to edit.</p>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-secondary btn-sm" onclick="addNewMatrixHabit()">+ Add Habit Row</button>
+                <button class="btn btn-ghost btn-sm" onclick="resetMatrixToDefault()">🔄 Restore Defaults</button>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Habit Standard (Click to Edit)</th>
+                    <th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th>SUN</th>
+                    <th style="width:40px;">DEL</th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CAMPAIGN ARC & LIFETIME HEATMAP -->
+          <div class="matrix-heatmap-container">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h2 style="font-size:1.15rem;" id="grid-header-title">🗺️ CAMPAIGN ARC & LIFETIME CONSISTENCY MAP</h2>
+                <p style="font-size:0.8rem; color:var(--text-dim);">Select your active operational arc or run the continuous lifetime chain indefinitely.</p>
+              </div>
+
+              <div class="arc-selector-group">
+                <span style="font-size:0.75rem; color:var(--text-dim); font-weight:700;">CAMPAIGN ARC:</span>
+                <select id="arc-choice-select" class="custom-select" onchange="changeArcPlan(this.value)">
+                  <option value="21">21-Day Habit Lock Arc</option>
+                  <option value="30">30-Day Sprint Arc</option>
+                  <option value="60">60-Day Transformation Arc</option>
+                  <option value="90">90-Day Quarter Arc</option>
+                  <option value="122">122-Day Extended Arc (18 Floors)</option>
+                  <option value="infinite" selected>♾️ Infinite Lifetime Chain</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="arc-status-banner" id="arc-status-text">
+              Active Protocol: <strong>Infinite Lifetime Chain</strong> · Continuous Chain: <strong id="lifetime-day-indicator">Day 1</strong>
+            </div>
+
+            <div class="legend-row">
+              <span>Inactive</span>
+              <span class="heat-cell heat-0" style="width:18px; height:18px; display:inline-block;"></span>
+              <span class="heat-cell heat-low" style="width:18px; height:18px; display:inline-block;"></span>
+              <span class="heat-cell heat-mid" style="width:18px; height:18px; display:inline-block;"></span>
+              <span class="heat-cell heat-high" style="width:18px; height:18px; display:inline-block;"></span>
+              <span class="heat-cell heat-max" style="width:18px; height:18px; display:inline-block;"></span>
+              <span>Mastery (100%)</span>
+            </div>
+
+            <div class="heatmap-grid-122" id="heatmap-grid-box"></div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 4: COMMUNITY & CLANS (REAL WORKING NETWORK)
+             =================================================================== -->
+        <section id="view-community" class="app-view-pane">
+
+          <!-- COMMUNITY TOP STATUS BANNER -->
+          <div class="community-hero-card">
+            <div class="user-id-showcase">
+              <span class="tag-badge tag-int">OFFICIAL CITIZEN ID</span>
+              <h2 id="community-user-name">Your Profile</h2>
+              <div class="hunter-id-pill">
+                <span>Unique Hunter ID:</span>
+                <strong id="community-hunter-id">INITIALIZING...</strong>
+                <button class="btn-copy-id" onclick="copyHunterID()">📋 Copy ID</button>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-dim); margin-top:6px;">Share your Hunter ID with peers or mentors to connect in real-time.</p>
+            </div>
+            <div class="community-quick-stats">
+              <div class="comm-stat-box">
+                <span class="comm-stat-val" id="comm-friends-count">0</span>
+                <span class="comm-stat-lbl">Connected Friends</span>
+              </div>
+              <div class="comm-stat-box">
+                <span class="comm-stat-val" id="comm-clan-name">NONE</span>
+                <span class="comm-stat-lbl">Active Clan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- INCOMING & OUTGOING FRIEND REQUESTS CARD -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-top">
+              <div>
+                <h3 style="font-size:1.05rem; display:flex; align-items:center; gap:8px;">
+                  <span>🔔</span> Friend Requests & Peer Invitations
+                </h3>
+                <p style="font-size:0.8rem; color:var(--text-dim);">Accept or reject incoming requests from real study partners.</p>
+              </div>
+            </div>
+
+            <div class="friend-requests-grid">
+              <!-- INCOMING REQUESTS -->
+              <div class="requests-column">
+                <h4 style="font-size:0.82rem; color:var(--text-dim); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">
+                  📥 Incoming Requests (<span id="incoming-count-text">0</span>)
+                </h4>
+                <div id="incoming-requests-container" class="requests-list">
+                  <p class="empty-hint-text">No incoming friend requests right now.</p>
+                </div>
+              </div>
+
+              <!-- OUTGOING PENDING -->
+              <div class="requests-column">
+                <h4 style="font-size:0.82rem; color:var(--text-dim); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">
+                  📤 Outgoing Sent Requests (<span id="outgoing-count-text">0</span>)
+                </h4>
+                <div id="outgoing-requests-container" class="requests-list">
+                  <p class="empty-hint-text">No pending outgoing requests.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="community-grid-layout">
+            
+            <!-- LEFT: ADD FRIEND & ENROLL IN TEACHER CLASS -->
+            <div class="community-col-friends">
+              
+              <!-- ADD FRIEND BOX -->
+              <div class="card" style="margin-bottom:16px;">
+                <div class="card-top">
+                  <div>
+                    <h3 style="font-size:1.05rem;">👥 Add Friend by Hunter ID</h3>
+                    <p style="font-size:0.8rem; color:var(--text-dim);">Send a real friend request to another user using their ID code.</p>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:8px; margin:8px 0 10px;">
+                  <input type="text" id="add-friend-input" placeholder="Enter Hunter ID (e.g. ARTH#4912)" class="input-modern" style="flex:1;" />
+                  <button class="btn btn-primary btn-sm" onclick="sendFriendRequest()">Send Request ✉️</button>
+                </div>
+              </div>
+
+              <!-- ENROLL IN TEACHER CLASS / BATCH -->
+              <div class="card" style="margin-bottom:16px;">
+                <div class="card-top">
+                  <div>
+                    <h3 style="font-size:1.05rem;">👨‍🏫 Enroll in Teacher's Class</h3>
+                    <p style="font-size:0.8rem; color:var(--text-dim);">Enter your instructor's class code to link your study metrics to their roster.</p>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:8px; margin:8px 0 10px;">
+                  <input type="text" id="join-class-code-input" placeholder="Class Code (e.g. BATCH-PHYS26)" class="input-modern" style="flex:1;" />
+                  <button class="btn btn-secondary btn-sm" onclick="enrollInTeacherClass()">Join Class 🎓</button>
+                </div>
+                <div id="student-enrolled-status" style="font-size:0.78rem; color:var(--emerald); font-weight:700;"></div>
+              </div>
+
+              <!-- LIVE PEER STUDY STREAM -->
+              <div class="card">
+                <h4 style="font-size:0.88rem; margin-bottom:8px; color:var(--text-main);">🟢 Connected Friends & Live Study Stream</h4>
+                <div class="friends-activity-stream" id="friends-stream-container">
+                  <p class="empty-hint-text">No friends added yet. Share your Hunter ID above or connect with Students to see live focus activity.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT: CLANS & REAL LEADERBOARD -->
+            <div class="community-col-clans">
+              <div class="card">
+                <div class="card-top">
+                  <div>
+                    <h3 style="font-size:1.05rem;">⚔️ Clans & Study Groups</h3>
+                    <p style="font-size:0.8rem; color:var(--text-dim);">Create a private Group or join using a batch invite code.</p>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-secondary btn-sm" onclick="promptJoinClan()">Join Group</button>
+                    <button class="btn btn-primary btn-sm" onclick="promptCreateClan()">➕ Create Group</button>
+                  </div>
+                </div>
+
+                <!-- YOUR ACTIVE CLANS LIST -->
+                <div style="margin-bottom:12px;">
+                  <div style="font-size:0.75rem; font-weight:800; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px;">
+                    Your Active Clans
+                  </div>
+                  <div id="clans-list-container" style="display:flex; flex-direction:column; gap:8px;"></div>
+                </div>
+
+                <!-- LEADERBOARD TABLE -->
+                <h4 style="font-size:0.88rem; margin:14px 0 8px; color:var(--text-main);">🏆 Live Community Leaderboard</h4>
+                <p style="font-size:0.75rem; color:var(--text-dim); margin-bottom:8px;">Dynamically calculated from real connected and registered students.</p>
+                <div class="leaderboard-table-wrapper">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th style="width:40px;">#</th>
+                        <th style="text-align:left;">Hunter</th>
+                        <th>Level</th>
+                        <th>Streak</th>
+                        <th>Study Time</th>
+                      </tr>
+                    </thead>
+                    <tbody id="leaderboard-tbody"></tbody>
+                  </table>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 5: MILESTONES & VAULT
+             =================================================================== -->
+        <section id="view-milestones" class="app-view-pane">
+
+          <!-- RECORD BREAKTHROUGH / ARISE -->
+          <div class="card" style="margin-bottom:16px;">
+            <h2 style="font-size:1.15rem; margin-bottom:4px;" id="shadows-header-title">🏆 RECORD NEW MILESTONE</h2>
+            <p style="color:var(--text-dim); font-size:0.82rem; margin-bottom:12px;" id="shadows-desc-text">Conquered a tough exam, finished a product sprint, or broke a personal benchmark? Record it in your permanent vault.</p>
+            
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; align-items:center;">
+              <select id="shadow-role-select" class="custom-select">
+                <option value="ACADEMIC • Academic Victory">📚 ACADEMIC VICTORY</option>
+                <option value="WORK • Deep Work Triumph">🚀 DEEP WORK TRIUMPH</option>
+                <option value="STRATEGY • Strategic Milestone">⚡ STRATEGIC MILESTONE</option>
+                <option value="FITNESS • Personal Record PR">🏋️ FITNESS BENCHMARK</option>
+                <option value="HABIT • Habit Mastery">🔥 HABIT MASTERY</option>
+                <option value="MILESTONE • Personal Growth">⭐ PERSONAL BREAKTHROUGH</option>
+              </select>
+              <input type="text" id="shadow-chapter-input" placeholder="Describe Milestone (e.g. Scored 92% in Physics / Completed 50 Numerical Questions)" class="input-modern" />
+              <button class="btn btn-primary" id="btn-arise-action" onclick="extractNewShadow()">⭐ SAVE MILESTONE</button>
+            </div>
+          </div>
+
+          <!-- PERMANENT VAULT CARDS -->
+          <div class="shadow-grid" id="shadow-army-container" style="margin-bottom:20px;"></div>
+
+          <!-- 16-TIER ACHIEVEMENT BADGES & SKILL TREE -->
+          <div class="card" style="margin-bottom:16px;">
+            <div style="margin-bottom:14px;">
+              <h2 style="font-size:1.2rem; display:flex; align-items:center; gap:8px;" id="runes-header-title">
+                <span>🛡️</span> 16-TIER ACHIEVEMENT BADGES & SKILL TREE
+              </h2>
+              <p style="color:var(--text-dim); font-size:0.84rem;">Unlock permanent performance badges and behavioral milestones as your streak, level, and consistency compound.</p>
+            </div>
+
+            <div class="runes-grid" id="runes-container"></div>
+          </div>
+
+          <!-- COMPLETED CYCLE ARCHIVES WITH DELETE OPTION -->
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">Completed Cycle Archives</h3>
+                <p class="card-desc">Your past weekly performances preserved automatically every Monday.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="forceManualArchive()">Force Archive Week</button>
+            </div>
+            <div id="archives-list-container" class="archives-container">
+              <p style="color:var(--text-muted); font-size:0.85rem;">No past archives yet. Completed cycles are preserved here automatically.</p>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ===================================================================
+             VIEW 6: DAILY NOTES & JOURNAL
+             =================================================================== -->
+        <section id="view-journal" class="app-view-pane">
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">Structured Daily Notes & Experiences</h3>
+                <p class="card-desc">Switch between dates or use quick-insert templates to structure each day's reflection.</p>
+                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                  <input type="date" id="journal-date-picker" class="input-modern" style="padding:5px 10px; font-size:0.82rem;" onchange="loadJournalForDate(this.value)">
+                  <button class="btn btn-secondary btn-sm" onclick="resetJournalToToday()">📅 Today</button>
+                  <span id="journal-day-label" class="tag-badge tag-int">Today</span>
+                </div>
+              </div>
+              <div class="journal-chips-bar">
+                <button class="mini-tag-btn" onclick="insertJournalTemplate('targets')">🎯 Top 3 Priorities</button>
+                <button class="mini-tag-btn" onclick="insertJournalTemplate('wins')">🏆 Daily Wins</button>
+                <button class="mini-tag-btn" onclick="insertJournalTemplate('friction')">⚠️ Friction & Fixes</button>
+                <button class="mini-tag-btn" onclick="insertJournalTemplate('review')">📜 Full Evening Review</button>
+              </div>
+            </div>
+            <textarea id="combat-journal-area" class="journal-box" placeholder="Jot down notes, formulas to revise, bottlenecks, and reflections for this date... (Auto-saved per day)" oninput="saveJournalNotes()"></textarea>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 7: SYSTEM PLAYBOOK / USER GUIDE
+             =================================================================== -->
+        <section id="view-playbook" class="app-view-pane">
+          <div class="card playbook-hero-card" style="margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <span class="tag-badge tag-str">ARISE OS v2.1 // QUICK FIELD MANUAL</span>
+                <h2 style="color:var(--text-main); font-size:1.35rem; margin-top:4px;" id="codex-header-title">
+                  📖 System Playbook &amp; Feature Guide
+                </h2>
+                <p style="color:var(--text-dim); font-size:0.86rem; margin-top:2px;">
+                  Everything you need in 60 seconds — crisp workflows, zero fluff
+                </p>
+              </div>
+              <span class="badge-verified">⚡ CLOUD + OFFLINE READY</span>
+            </div>
+
+            <div class="playbook-quick-pills">
+              <span class="pb-pill">1. Plan Your Day</span>
+              <span class="pb-pill">2. Run Focus Timer</span>
+              <span class="pb-pill">3. Check Habits &amp; Earn XP</span>
+              <span class="pb-pill">4. Queue 1-3-7-30 Topics</span>
+              <span class="pb-pill">5. Log Per-Day Notes</span>
+            </div>
+          </div>
+
+          <!-- FLOWCHART 1: DAILY EXECUTION LOOP -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-top">
+              <span class="tag-badge tag-vit">DAILY LOOP // HOW A WINNING DAY WORKS</span>
+              <span style="font-size:0.75rem; color:var(--text-dim); font-weight:700;">REPEAT DAILY</span>
+            </div>
+            <div class="flowchart-container" style="margin-top:10px;">
+              <div class="flow-step">
+                <span class="flow-step-num">1</span>
+                <h4>🗓️ Pick Today's Priorities</h4>
+                <p>Add tasks in <strong>Workspace</strong> or load a Routine Preset.</p>
+              </div>
+              <div class="flow-arrow">➔</div>
+              <div class="flow-step">
+                <span class="flow-step-num">2</span>
+                <h4>⏱️ Hit Start on Timer</h4>
+                <p>Run <strong>50 min</strong> or <strong>25 min</strong> with Ambient audios</p>
+              </div>
+              <div class="flow-arrow">➔</div>
+              <div class="flow-step">
+                <span class="flow-step-num">3</span>
+                <h4>☑️ Check &amp; Level Up</h4>
+                <p>Tick tasks &amp; habits to earn XP <br>(2x during Raid Marathons!).</p>
+              </div>
+              <div class="flow-arrow">➔</div>
+              <div class="flow-step">
+                <span class="flow-step-num">4</span>
+                <h4>📝 Save Daily Notes</h4>
+                <p>Use date-tagged templates in <strong>Daily Notes</strong> before sleep.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FLOWCHART 2: 1-3-7-30 RETENTION & NETWORK -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-top">
+              <span class="tag-badge tag-int">MEMORY ENGINE // 1-3-7-30 SPACED REPETITION</span>
+              <span style="font-size:0.75rem; color:var(--text-dim); font-weight:700;">ZERO FORGETTING</span>
+            </div>
+            <div class="flowchart-container" style="margin-top:10px;">
+              <div class="flow-step">
+                
+                <h4>Queue Topic</h4>
+                <p>Add any chapter you learned in <strong>Academics Lab</strong>.</p>
+              </div>
+              <div class="flow-arrow">➔</div>
+              <div class="flow-step">
+                <h4>Recall Drill</h4>
+                <p>Write key concepts from memory after 24 hours.</p>
+              </div>
+              <div class="flow-arrow">➔</div>
+              <div class="flow-step">
+                <h4>Practice Set</h4>
+                <p>Solve timed problems to lock application speed.</p>
+              </div>
+              <div class="flow-arrow">➔</div>
+              <div class="flow-step">
+                <h4>Mastery Lock</h4>
+                <p>Final reviews award +100 XP &amp; mark topic Mastered.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONCISE FEATURE PLAYCARDS -->
+          <div class="codex-grid">
+            <div class="codex-card">
+              <h3><span>⚡</span> Workspace &amp; Focus HUD</h3>
+              <ul class="pb-list">
+                <li><strong>XP &amp; Levels:</strong> 300 XP per level. Tick tasks/habits to deal damage to weekly goals.</li>
+                <li><strong>Focus Timer:</strong> Toggle 50m/25m, pick ambient sound, and auto-log daily study seconds.</li>
+                <li><strong>Energy / Mana:</strong> Drains on sprints; click <strong>+25%</strong> when you hydrate or rest.</li>
+                <li><strong>Focus View &amp; Undo:</strong> Hide clutter with Focus View; reverse accidental resets within 24h.</li>
+              </ul>
+            </div>
+
+            <div class="codex-card">
+              <h3><span>🎓</span> Academics &amp; Exam Lab</h3>
+              <ul class="pb-list">
+                <li><strong>Target Exam Banner:</strong> Set your exam date &amp; motto for a live days-left countdown.</li>
+                <li><strong>1-3-7-30 Queue:</strong> Alerts you exactly when topics are due for review.</li>
+                <li><strong>Mock Test Tracker:</strong> Log scores; scoring <strong>≥80%</strong> triggers fanfare &amp; saves an S-Rank Milestone!</li>
+              </ul>
+            </div>
+
+            <div class="codex-card">
+              <h3><span>📊</span> Performance &amp; Study Hours</h3>
+              <ul class="pb-list">
+                <li><strong>7-Axis Radar:</strong> Visualizes Fitness, Deep Work, Speed, Health, Review, Habits, and Progress.</li>
+                <li><strong>Day / Week / Month Stats:</strong> Tracks real local study hours with automatic midnight reset.</li>
+                <li><strong>Habit Matrix &amp; Heatmap:</strong> Pick a 21d, 30d, 60d, 90d, 122d, or Infinite Lifetime Arc.</li>
+              </ul>
+            </div>
+
+            <div class="codex-card">
+              <h3><span>📝</span> Per-Day Notes &amp; Reflection</h3>
+              <ul class="pb-list">
+                <li><strong>Date Picker:</strong> Jump to any past or future date to review or edit its notes.</li>
+                <li><strong>1-Click Templates:</strong> Insert Top 3 Priorities, Daily Wins, Friction &amp; Fixes, or Evening Review.</li>
+                <li><strong>Auto-Save:</strong> Every keystroke saves privately per calendar day.</li>
+              </ul>
+            </div>
+
+            <div class="codex-card">
+              <h3><span>⚔️</span> Multi-Clan, Friends &amp; Classes</h3>
+              <ul class="pb-list">
+                <li><strong>Multiple Clans:</strong> Create clans (<code>CLAN-XXXX</code>) or join several study batches at once.</li>
+                <li><strong>Clan Roster Modal:</strong> Click any clan card to view combined XP, focus hours, and member roles.</li>
+                <li><strong>Friends &amp; Leaderboard:</strong> Share your Hunter ID (e.g. <code>NAME#1234</code>) to sync live rankings.</li>
+              </ul>
+            </div>
+
+            <div class="codex-card">
+              <h3><span>👨‍🏫</span> Teacher Portal &amp; Alerts</h3>
+              <ul class="pb-list">
+                <li><strong>Gated Access:</strong> Teacher accounts verify an authorized License Key against Cloud/local registry.</li>
+                <li><strong>Live Supervision:</strong> Share your <code>BATCH-XXXX</code> code to track study hours &amp; risk flags.</li>
+                <li><strong>Directives Inbox:</strong> Receive Developer Spotlights, Teacher guidance, and Global Focus Sirens.</li>
+              </ul>
+            </div>
+
+            <div class="codex-card">
+              <h3><span>🏆</span> Milestones, Shields &amp; Cards</h3>
+              <ul class="pb-list">
+                <li><strong>16-Tier Badges &amp; Vault:</strong> Unlock badges up to Level 50 and bank personal breakthroughs.</li>
+                <li><strong>Streak Shields:</strong> Activate a shield on sick/emergency days to protect your streak.</li>
+                <li><strong>Victory Card &amp; Archives:</strong> Download a 600×750 PNG certificate or inspect past Monday archives.</li>
+              </ul>
+            </div>
+
+            <div class="codex-card">
+              <h3><span>☁️</span> Offline PWA &amp; Cloud Sync</h3>
+              <ul class="pb-list">
+                <li><strong>Offline Cache (v2.1):</strong> Works offline once loaded over <code>localhost</code> or <code>https://</code>.</li>
+                <li><strong>Cloud Sync:</strong> Profiles, study hours, and teacher keys sync automatically </li>
+                <li><strong>Themes &amp; Backups:</strong> Switch <strong>Executive</strong> / <strong>Arcade</strong> anytime, or export/import JSON backups.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 8: ANNOUNCEMENTS & DIRECTIVES INBOX
+             =================================================================== -->
+        <section id="view-announcements" class="app-view-pane">
+          <!-- TOP DEVELOPER SPOTLIGHT BANNER -->
+          <div class="dev-spotlight-card" id="dev-spotlight-container">
+            <div class="spotlight-header">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="royal-crown-icon">👑</span>
+                <span class="tag-badge tag-str" style="background:linear-gradient(135deg, #CBAD8D, #846854); color:#000; font-weight:900;">DEVELOPER SPOTLIGHT // GLOBAL DIRECTIVE</span>
+              </div>
+              <span class="spotlight-time-tag" id="dev-spotlight-time">ACTIVE PROTOCOL</span>
+            </div>
+            <div class="spotlight-body">
+              <h3 id="dev-spotlight-title" style="font-size:1.15rem; margin-bottom:6px; color:var(--text-main);">Welcome to ARISE OS — The High-Performance Operating System</h3>
+              <p id="dev-spotlight-text" style="font-size:0.92rem; line-height:1.6; color:var(--text-dim);">
+                All systems fully operational. Stay consistent with your daily schedule, conquer your 7-Axis radar attributes, and level up your discipline.
+              </p>
+            </div>
+            <div class="spotlight-footer">
+              <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">TRANSMITTED BY: ATHARVA PANDHARI MARE (LEAD ARCHITECT)</span>
+              <span class="badge-verified">✓ OFFICIAL DIRECTIVE</span>
+            </div>
+          </div>
+
+          <!-- TEACHER & CLASS DIRECTIVES SECTION -->
+          <div class="card" style="margin-top:16px;">
+            <div class="card-top">
+              <div>
+                <span class="tag-badge tag-vit">INSTRUCTOR INBOX</span>
+                <h2 style="font-size:1.25rem; margin-top:4px;">👨‍🏫 Teacher & Class Directives</h2>
+                <p style="font-size:0.84rem; color:var(--text-dim);">Real-time guidance, custom study nudges, and class announcements from your teachers.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="clearTeacherDirectives()">Clear Read Directives</button>
+            </div>
+
+            <div id="teacher-directives-container" style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+              <p class="empty-hint-text">No active teacher directives in your inbox right now. When your instructor sends custom guidance or class broadcasts, they appear here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================================
+             VIEW 9: TEACHER SUPERVISION CONSOLE (REAL BATCH MANAGEMENT)
+             =================================================================== -->
+        <section id="view-teacher" class="app-view-pane">
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-top">
+              <div>
+                <span class="tag-badge tag-vit">TEACHER SUPERVISION CONSOLE</span>
+                <h2 style="font-size:1.3rem; margin-top:4px;">👨‍🏫 Student Performance & Class Management</h2>
+                <p style="font-size:0.84rem; color:var(--text-dim);">Create real class batches, distribute invite codes, supervise enrolled students live, and broadcast study directives.</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-secondary btn-sm" onclick="exportBatchReport()">📊 Export Batch CSV</button>
+                <button class="btn btn-primary btn-sm" onclick="openBroadcastModal()">📢 Broadcast Directive</button>
+              </div>
+            </div>
+
+            <!-- TEACHER CLASS BATCH SHOWCASE -->
+            <div class="teacher-class-card" style="background:var(--bg-surface-elevated); border:1.5px solid var(--border-subtle); border-radius:10px; padding:12px 16px; margin-top:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <span style="font-size:0.72rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">ACTIVE CLASS BATCH:</span>
+                  <h3 id="teacher-batch-name" style="font-size:1.1rem; color:var(--text-main);">My Student Batch</h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div class="hunter-id-pill">
+                    <span>Class Invite Code:</span>
+                    <strong id="teacher-batch-code" style="color:var(--crimson);">INITIALIZING...</strong>
+                    <button class="btn-copy-id" onclick="copyClassCode()" title="Copy Class Code">📋 Copy</button>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="promptCreateTeacherBatch()">+ New Class Batch</button>
+                </div>
+              </div>
+              <p style="font-size:0.78rem; color:var(--text-dim); margin-top:6px;">
+                💡 Give this Class Invite Code to your students. Once they enter it under <em>Community → Enroll in Teacher's Class</em>, they appear in this live supervision roster immediately!
+              </p>
+            </div>
+
+            <!-- TEACHER OVERVIEW METRICS -->
+            <div class="teacher-stats-grid">
+              <div class="mini-chip">
+                <span class="chip-lbl">Enrolled Students</span>
+                <span class="chip-val" id="teacher-student-count">0</span>
+              </div>
+              <div class="mini-chip">
+                <span class="chip-lbl">Avg Study Hours</span>
+                <span class="chip-val" id="teacher-avg-study" style="color:var(--emerald);">0.0h</span>
+              </div>
+              <div class="mini-chip">
+                <span class="chip-lbl">Habit Adherence</span>
+                <span class="chip-val" id="teacher-habit-rate">0%</span>
+              </div>
+              <div class="mini-chip">
+                <span class="chip-lbl">Intervention Flags</span>
+                <span class="chip-val" id="teacher-flag-count" style="color:var(--crimson);">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- REAL STUDENT ROSTER & MONITOR -->
+          <div class="card">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">📋 Enrolled Student Live Roster</h3>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student Name</th>
+                    <th>Hunter ID</th>
+                    <th>Study Time (Today)</th>
+                    <th>Streak</th>
+                    <th>Habit Rate</th>
+                    <th>Risk Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- FLOATING FOCUS POMODORO WIDGET -->
+  <div class="floating-pomodoro" id="pomo-hud">
+    <div class="timer-header">
+      <span class="timer-title" id="pomo-mode-tag">⚡ FOCUS (50M)</span>
+      <span style="font-size: 0.75rem; cursor:pointer;" onclick="togglePomoMinimize()" title="Minimize / Expand">🗕</span>
+    </div>
+    <div class="timer-digits" id="pomo-digits">50:00</div>
+
+    <!-- Ambient Audio Selector -->
+    <div class="timer-ambient-row">
+      <span>🎧 Focus Audio:</span>
+      <select id="ambient-audio-select" class="custom-select" style="padding:2px 6px; font-size:0.7rem;" onchange="switchAmbientSound(this.value)">
+        <option value="none">Mute</option>
+        <option value="binaural">40Hz Binaural Flow</option>
+        <option value="brown">Deep Brown Noise</option>
+        <option value="rain">Rain Focus Drone</option>
+      </select>
+    </div>
+
+    <div class="timer-actions">
+      <button class="btn btn-primary btn-sm" onclick="togglePomoTimer()" id="pomo-play-btn">START</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetPomoTimer()">RESET</button>
+      <button class="btn btn-ghost btn-sm" onclick="switchPomoMode()">MODE</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODALS & OVERLAYS
+       =================================================================== -->
+
+  <!-- FIRST-TIME WELCOME & SYSTEM INDUCTION MODAL -->
+  <div class="system-modal" id="modal-onboarding">
+    <div class="modal-box" style="max-width:480px; border-color:var(--text-main); box-shadow:0 10px 40px rgba(0,0,0,0.3);">
+      <div style="text-align:center; margin-bottom:6px;">
+        <span class="tag-badge tag-str">ARISE // SYSTEM INDUCTION</span>
+        <h2 style="font-size:1.45rem; margin-top:6px;">Begin Your Performance Journey</h2>
+        <p style="font-size:0.84rem; color:var(--text-dim); margin-top:4px;">Set up your official identity. You will start at Level 1, Day 1 and build permanent momentum.</p>
+      </div>
+
+      <form id="onboarding-form" onsubmit="handleOnboardingSubmit(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <label style="font-size:0.75rem; font-weight:800; color:var(--text-dim); text-transform:uppercase;">YOUR FULL NAME</label>
+          <input type="text" id="onboard-name-input" placeholder="e.g. David / Ayesha / John" class="input-modern" style="width:100%;" required />
+        </div>
+        <div>
+          <label style="font-size:0.75rem; font-weight:800; color:var(--text-dim); text-transform:uppercase;">YOUR OPERATIONAL IDENTITY / ROLE</label>
+          <select id="onboard-role-select" class="custom-select" style="width:100%;" onchange="toggleTeacherKeyInput('onboard')">
+            <option value="student">🎓 Student / Competitive Exam Aspirant</option>
+            <option value="teacher">👨‍🏫 Teacher / Batch Admin</option>
+          </select>
+        </div>
+        <div id="onboard-teacher-key-group" style="display:none; background:rgba(203, 173, 141, 0.12); padding:10px; border-radius:8px; border:1px dashed var(--gold);">
+          <label style="font-size:0.75rem; font-weight:800; color:var(--gold); text-transform:uppercase;">👑 TEACHER AUTHORIZATION KEY (REQUIRED)</label>
+          <input type="text" id="onboard-teacher-key" placeholder="Enter key: e.g. TEACHER-AUTH-XXXX-YYYY" class="input-modern" style="width:100%; font-family:var(--font-mono); text-transform:uppercase;" />
+          <span style="font-size:0.72rem; color:var(--text-muted); display:block; margin-top:4px;">Teacher accounts are strictly gated. Contact the Developer to receive an authorized license key.</span>
+        </div>
+        <div>
+          <label style="font-size:0.75rem; font-weight:800; color:var(--text-dim); text-transform:uppercase;">PRIMARY TARGET EXAMINATION OR FOCUS MILESTONE</label>
+          <input type="text" id="onboard-exam-input" placeholder="e.g. JEE Advanced 2027 / Final Semesters / Deep Self-Mastery" class="input-modern" style="width:100%;" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="padding:12px; font-size:0.92rem; margin-top:6px;">
+          🚀 Initialize Protocol & Generate Hunter ID
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUTH, PROFILE & SWITCHER MODAL -->
+  <div class="system-modal" id="modal-auth">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag-badge tag-int">IDENTITY & CLOUD SYNC</span>
+        <button class="btn-del-task" style="font-size:1.2rem;" onclick="closeModal('modal-auth')">✕</button>
+      </div>
+      <h2 style="font-size:1.25rem;">Manage User Identity</h2>
+      <p style="font-size:0.82rem; color:var(--text-dim);">Edit your name, change your role, or switch test profiles.</p>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">DISPLAY NAME</label>
+          <input type="text" id="auth-name-input" placeholder="Your Name" class="input-modern" style="width:100%;" required />
+        </div>
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">ROLE (STUDENT OR TEACHER)</label>
+          <select id="auth-role-select" class="custom-select" style="width:100%;" onchange="toggleTeacherKeyInput('auth')">
+            <option value="student">🎓 Student / Competitive Exam Aspirant</option>
+            <option value="teacher">👨‍🏫 Teacher / Batch Admin</option>
+          </select>
+        </div>
+        <div id="auth-teacher-key-group" style="display:none; background:rgba(203, 173, 141, 0.12); padding:10px; border-radius:8px; border:1px dashed var(--gold);">
+          <label style="font-size:0.75rem; font-weight:800; color:var(--gold); text-transform:uppercase;">👑 TEACHER AUTHORIZATION KEY (REQUIRED)</label>
+          <input type="text" id="auth-teacher-key" placeholder="Enter key: e.g. TEACHER-AUTH-XXXX-YYYY" class="input-modern" style="width:100%; font-family:var(--font-mono); text-transform:uppercase;" />
+          <span style="font-size:0.72rem; color:var(--text-muted); display:block; margin-top:4px;">Teacher accounts are strictly gated. Must be authorized by Developer.</span>
+        </div>
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">EMAIL (OPTIONAL FOR CLOUD)</label>
+          <input type="email" id="auth-email-input" placeholder="you@domain.com" class="input-modern" style="width:100%;" />
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">Save Identity</button>
+          <button type="button" class="btn btn-danger" onclick="resetIdentityProfile()">Reset Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING CUSTOM TEACHER GUIDANCE / NUDGE MODAL -->
+  <div class="system-modal" id="modal-teacher-nudge">
+    <div class="modal-box" style="max-width:520px; border:1.5px solid var(--border-subtle); box-shadow:0 12px 40px rgba(0,0,0,0.35);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <span class="tag-badge tag-vit">TEACHER DIRECTIVE</span>
+          <h2 style="font-size:1.3rem; margin-top:4px;">Direct Guidance to Student</h2>
+        </div>
+        <button class="btn-del-task" style="font-size:1.2rem;" onclick="closeModal('modal-teacher-nudge')">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-dim); margin-top:4px;">
+        Sending personalized directive to <strong id="nudge-student-name" style="color:var(--text-main);">Student</strong> (<span id="nudge-student-id" style="font-family:var(--font-mono);">ID</span>).
+      </p>
+
+      <!-- Quick Guidance Preset Chips -->
+      <div style="margin:12px 0;">
+        <label style="font-size:0.75rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; display:block; margin-bottom:6px;">QUICK DIRECTIVE PRESETS:</label>
+        <div class="nudge-chips-grid" style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="mini-tag-btn" onclick="selectNudgePreset('🎯 Time for a high-focus sprint! Clear your top priority task now.')">🎯 Focus Sprint</button>
+          <button type="button" class="mini-tag-btn" onclick="selectNudgePreset('⚠️ Your daily habit completion is slipping. Log your study blocks and hydrate.')">⚠️ Habit Warning</button>
+          <button type="button" class="mini-tag-btn" onclick="selectNudgePreset('🏆 Outstanding momentum! Maintain this pace for the upcoming milestone.')">🏆 Praise & Momentum</button>
+          <button type="button" class="mini-tag-btn" onclick="selectNudgePreset('☕ Take a quick 5-min cognitive break, hydrate, and prepare for block 2.')">☕ Rest & Recharge</button>
+          <button type="button" class="mini-tag-btn" onclick="selectNudgePreset('📖 Review your 1-3-7-30 spaced repetition topics before sleep tonight.')">📖 Review Spaced Rep</button>
+        </div>
+      </div>
+
+      <!-- Custom Guidance Textarea -->
+      <div>
+        <label style="font-size:0.75rem; font-weight:800; color:var(--text-dim); text-transform:uppercase;">CUSTOM DIRECTIVE MESSAGE:</label>
+        <textarea id="nudge-custom-message" class="input-modern" rows="3" style="width:100%; resize:vertical; font-size:0.88rem;" placeholder="Write specific guidance, advice, or instruction for this student..."></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-teacher-nudge')">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="sendCustomStudentNudge()">
+          🚀 Transmit Directive to Student
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEVELOPER PASSPHRASE AUTHENTICATION MODAL -->
+  <div class="system-modal" id="modal-dev-auth">
+    <div class="modal-box" style="max-width:440px; border:2px solid var(--gold); box-shadow:0 0 50px rgba(203,173,141,0.35); text-align:center;">
+      <div style="font-size:2.4rem; margin-bottom:4px;">👑</div>
+      <span class="tag-badge" style="background:linear-gradient(135deg, var(--gold), #785a42); color:#0c0805; font-weight:900;">SOVEREIGN GATEWAY</span>
+      <h2 style="font-size:1.35rem; margin-top:8px;">Enter Developer Passphrase</h2>
+      <p style="font-size:0.82rem; color:var(--text-dim); margin-top:4px;">
+        Exclusively restricted to <strong>Atharva Pandhari Mare</strong>. Unlocks Root Telemetry, Teacher Key Generation & Global Broadcasts.
+      </p>
+
+      <form onsubmit="handleDevAuthSubmit(event)" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+        <input type="password" id="dev-passphrase-input" placeholder="Enter Sovereign Passphrase..." class="input-modern" style="width:100%; text-align:center; font-family:var(--font-mono); letter-spacing:2px; font-size:1rem;" required autofocus />
+        
+        <div style="display:flex; gap:8px; justify-content:center; margin-top:6px;">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-dev-auth')">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="background:linear-gradient(135deg, var(--gold), #966f52); color:#0c0805; font-weight:900;">
+            👑 Unlock Sovereign Console
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SOVEREIGN DEVELOPER MASTER COMMAND CONSOLE -->
+  <div class="system-modal" id="modal-dev-console">
+    <div class="modal-box royal-dev-console dev-console-modal" style="max-width:1200px; border:2px solid var(--gold); box-shadow:0 0 50px rgba(203,173,141,0.25);">
+      <div class="dev-console-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(203,173,141,0.3); padding-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:1.8rem;">👑</span>
+          <div>
+            <span class="tag-badge" style="background:linear-gradient(135deg, #CBAD8D, #A48374); color:#000; font-weight:900;">SOVEREIGN DEVELOPER CONSOLE</span>
+            <h2 style="font-size:1.35rem; margin-top:2px;">ARISE OS — DEV OVERDRIVE COMMAND CENTER</h2>
+          </div>
+        </div>
+        <button class="btn-del-task" style="font-size:1.4rem; color:var(--gold);" onclick="closeModal('modal-dev-console')">✕</button>
+      </div>
+
+      <div class="dev-warning-strip">
+        ⚠️ ROOT AUTHORITY ACTIVE // All overrides propagate across connected tabs, local cache, and Supabase Realtime clients.
+      </div>
+
+      <!-- LIVE GLOBAL TELEMETRY (6 CARDS) -->
+      <div class="dev-telemetry-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:12px 0;">
+        <div class="mini-chip" style="background:rgba(21, 128, 61, 0.15); border:1px solid rgba(21, 128, 61, 0.4);">
+          <span class="chip-lbl" style="color:var(--emerald);">🟢 ONLINE HUNTERS</span>
+          <span class="chip-val" id="dev-stat-online" style="color:var(--emerald); font-size:1.35rem;">1</span>
+        </div>
+        <div class="mini-chip">
+          <span class="chip-lbl">TOTAL USERS</span>
+          <span class="chip-val" id="dev-stat-total" style="font-size:1.35rem;">1</span>
+        </div>
+        <div class="mini-chip">
+          <span class="chip-lbl">STUDENTS</span>
+          <span class="chip-val" id="dev-stat-students" style="font-size:1.35rem;">1</span>
+        </div>
+        <div class="mini-chip">
+          <span class="chip-lbl">VERIFIED TEACHERS</span>
+          <span class="chip-val" id="dev-stat-teachers" style="color:var(--gold); font-size:1.35rem;">0</span>
+        </div>
+        <div class="mini-chip">
+          <span class="chip-lbl">GLOBAL FOCUS HOURS</span>
+          <span class="chip-val" id="dev-stat-hours" style="color:var(--mana-blue); font-size:1.35rem;">0.0h</span>
+        </div>
+        <div class="mini-chip">
+          <span class="chip-lbl">CACHE STATUS</span>
+          <span class="chip-val" id="dev-stat-cache" style="color:var(--gold); font-size:1.35rem;">HOT</span>
+        </div>
+      </div>
+
+      <!-- 3-COLUMN DEV OVERDRIVE MODULE GRID -->
+      <div class="dev-console-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:14px;">
+
+        <!-- MODULE 1: SYSTEM CONTROLS -->
+        <div class="card dev-module-card">
+          <span class="tag-badge tag-int">MODULE 1 // CORE OPS</span>
+          <h3 style="font-size:1rem; margin:6px 0 4px;">⚙️ System Controls</h3>
+          <p style="font-size:0.76rem; color:var(--text-dim); margin-bottom:10px;">Cloud database setup, sync, maintenance lock, and system state backup.</p>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <button class="btn btn-primary btn-sm" onclick="copySupabaseSQLSetup()">🗄️ Copy Supabase SQL Setup</button>
+            <button class="btn btn-secondary btn-sm" onclick="forceCloudSyncAll()">☁️ Force Cloud Sync All</button>
+            <button class="btn btn-secondary btn-sm" onclick="toggleMaintenanceMode()">🚧 Toggle Maintenance Mode</button>
+            <button class="btn btn-secondary btn-sm" onclick="exportSystemData()">💾 Export System Data</button>
+            <button class="btn btn-danger btn-sm" onclick="resetLocalState()">🧨 Reset Local State</button>
+          </div>
+        </div>
+
+        <!-- MODULE 2: CAMPUS STUDY TRAFFIC (RADAR) -->
+        <div class="card dev-module-card">
+          <span class="tag-badge tag-vit">MODULE 2 // TRAFFIC RADAR</span>
+          <h3 style="font-size:1rem; margin:6px 0 4px;">📡 Campus Study Traffic</h3>
+          <p style="font-size:0.76rem; color:var(--text-dim); margin-bottom:10px;">Inspect live campus surge levels and 24-hour focus intensity curve.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-primary btn-sm" onclick="runCampusTrafficScan()">📡 Traffic Scan</button>
+            <button class="btn btn-secondary btn-sm" onclick="showPeakHourRadar()">📊 Peak Hour Radar</button>
+          </div>
+          <div id="dev-traffic-output" class="dev-output-box">Ready for traffic telemetry scan.</div>
+        </div>
+
+        <!-- MODULE 3: RAID BOSS MARATHON (DOUBLE XP) -->
+        <div class="card dev-module-card dev-module-raid">
+          <span class="tag-badge tag-str">MODULE 3 // GLOBAL EVENT</span>
+          <h3 style="font-size:1rem; margin:6px 0 4px;">⚔️ Raid Boss Marathon (2x XP)</h3>
+          <p style="font-size:0.76rem; color:var(--text-dim); margin-bottom:10px;">Activate a timed Double XP boost across all connected hunters.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-primary btn-sm" onclick="triggerRaidBossMarathon()">⚡ Trigger 2x XP Raid</button>
+            <button class="btn btn-danger btn-sm" onclick="cancelRaidEvent()">✕ Cancel Raid</button>
+          </div>
+          <div id="dev-raid-output" class="dev-output-box">No active Raid Marathon. Multiplier: 1x.</div>
+        </div>
+
+        <!-- MODULE 4: SHADOW AUDIT (INSPECTOR) -->
+        <div class="card dev-module-card">
+          <span class="tag-badge tag-per">MODULE 4 // HUNTER AUDIT</span>
+          <h3 style="font-size:1rem; margin:6px 0 4px;">🕵️ Shadow Audit (Inspector)</h3>
+          <p style="font-size:0.76rem; color:var(--text-dim); margin-bottom:8px;">Inspect remote cloud profiles or list connected peers &amp; batch students.</p>
+          <input type="text" id="dev-audit-hunter-id" class="input-modern" placeholder="Hunter ID (e.g. ATHARVA#1024)" style="width:100%; margin-bottom:6px; font-family:var(--font-mono); font-size:0.8rem;" />
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-primary btn-sm" onclick="runShadowAudit()">🔍 Run Shadow Audit</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectAllStudents()">📋 Inspect All Students</button>
+          </div>
+          <div id="dev-audit-output" class="dev-output-box">Enter a Hunter ID or click Inspect All Students.</div>
+        </div>
+
+        <!-- MODULE 5: REMOTE CACHE PURGE (PUSH) -->
+        <div class="card dev-module-card">
+          <span class="tag-badge tag-agi">MODULE 5 // CACHE &amp; OTA</span>
+          <h3 style="font-size:1rem; margin:6px 0 4px;">🧹 Remote Cache Purge (Push)</h3>
+          <p style="font-size:0.76rem; color:var(--text-dim); margin-bottom:10px;">Clear Service Worker caches or force-reload all active clients.</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="purgeRemoteCache()">🧹 Purge Cache</button>
+            <button class="btn btn-primary btn-sm" onclick="pushInstantAppUpdate()">🚀 Push App Update</button>
+          </div>
+          <div id="dev-cache-output" class="dev-output-box">SW Cache v2.1 standing by.</div>
+        </div>
+
+        <!-- MODULE 6: NETWORK OVERRIDE (GLOBAL) -->
+        <div class="card dev-module-card dev-module-broadcast">
+          <span class="tag-badge tag-str">MODULE 6 // NETWORK OVERRIDE</span>
+          <h3 style="font-size:1rem; margin:6px 0 4px;">📢 Global Spotlight Override</h3>
+          <p style="font-size:0.76rem; color:var(--text-dim); margin-bottom:8px;">Pin announcement globally and alert all connected devices.</p>
+          <textarea id="dev-broadcast-input" class="input-modern" rows="2" style="width:100%; font-size:0.82rem; margin-bottom:8px;" placeholder="Type system-wide announcement or directive..."></textarea>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="transmitDevGlobalBroadcast()">👑 Transmit Broadcast</button>
+            <button class="btn btn-secondary btn-sm" onclick="triggerDevGlobalSiren()" title="Force 20-min emergency focus sprint across all users">⚡ Global Siren</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FULL-WIDTH ACCESS GATEKEEPER: TEACHER LICENSE KEY GENERATOR & REGISTRY -->
+      <div class="card dev-module-full" style="border:1px solid rgba(203,173,141,0.3);">
+        <div class="card-top">
+          <div>
+            <span class="tag-badge tag-vit">ACCESS GATEKEEPER</span>
+            <h3 style="font-size:1.1rem; margin-top:4px;">🔑 Teacher License Key Generator</h3>
+            <p style="font-size:0.8rem; color:var(--text-dim);">Teachers cannot register without these keys. Generate and distribute keys to authorized instructors.</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="copySupabaseSQLSetup()">🗄️ Copy SQL Schema</button>
+            <button class="btn btn-primary btn-sm" onclick="generateNewTeacherKey()">+ Generate License Key</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; max-height:180px; overflow-y:auto;">
+          <table class="data-table" style="font-size:0.82rem;">
+            <thead>
+              <tr>
+                <th>License Key</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="dev-teacher-keys-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARGET EXAM CONFIGURATION MODAL -->
+  <div class="system-modal" id="modal-target-exam">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag-badge tag-str">ACADEMIC TARGET</span>
+        <button class="btn-del-task" style="font-size:1.2rem;" onclick="closeModal('modal-target-exam')">✕</button>
+      </div>
+      <h2 style="font-size:1.25rem;">Configure Target Exam</h2>
+      <p style="font-size:0.82rem; color:var(--text-dim);">Lock in your target examination date to drive urgency and focus countdowns.</p>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin:10px 0;">
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">TARGET EXAM / BENCHMARK</label>
+          <input type="text" id="target-exam-name-input" placeholder="e.g. JEE Advanced 2027 / Final Sem Exams / USMLE Step 1" class="input-modern" style="width:100%;" />
+        </div>
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">EXAM TARGET DATE</label>
+          <input type="date" id="target-exam-date-input" class="input-modern" style="width:100%;" />
+        </div>
+        <div>
+          <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">PERSONAL MOTTO / CORE REASON</label>
+          <input type="text" id="target-exam-quote-input" placeholder="e.g. Consistent daily execution transforms pressure into triumph." class="input-modern" style="width:100%;" />
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-secondary" onclick="closeModal('modal-target-exam')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTargetExamSettings()">Save Target 🎯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SPACED REPETITION TOPIC MODAL -->
+  <div class="system-modal" id="modal-add-sr">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag-badge tag-int">SPACED REPETITION</span>
+        <button class="btn-del-task" style="font-size:1.2rem;" onclick="closeModal('modal-add-sr')">✕</button>
+      </div>
+      <h2 style="font-size:1.2rem;">Queue Subject for 1-3-7-30 Review</h2>
+      <p style="font-size:0.82rem; color:var(--text-dim);">The system will automatically alert you on Day +1, Day +3, Day +7, and Day +30.</p>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin:10px 0;">
+        <input type="text" id="sr-topic-title" placeholder="Topic / Chapter (e.g. Rotational Dynamics & Inertia)" class="input-modern" />
+        <select id="sr-topic-subject" class="custom-select">
+          <option value="Physics">⚛️ Physics / Natural Science</option>
+          <option value="Mathematics">📐 Mathematics / Quant</option>
+          <option value="Chemistry">🧪 Chemistry / Biology</option>
+          <option value="Computer Science">💻 Computer Science / Algorithms</option>
+          <option value="General Studies">📚 General Studies / Humanities / Law</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-secondary" onclick="closeModal('modal-add-sr')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitNewSRTopic()">Add to Review Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOG MOCK TEST SCORE MODAL -->
+  <div class="system-modal" id="modal-log-mock">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag-badge tag-str">MOCK EXAM BENCHMARK</span>
+        <button class="btn-del-task" style="font-size:1.2rem;" onclick="closeModal('modal-log-mock')">✕</button>
+      </div>
+      <h2 style="font-size:1.2rem;">Log Mock Exam Benchmark</h2>
+      <p style="font-size:0.82rem; color:var(--text-dim);">Scoring ≥80% triggers triumphant fanfare and banks a permanent vault milestone!</p>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin:10px 0;">
+        <input type="text" id="mock-exam-name" placeholder="Exam / Paper Title (e.g. JEE Mock Test 04 / Chemistry Full Length)" class="input-modern" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">MARKS OBTAINED</label>
+            <input type="number" id="mock-score-obtained" placeholder="e.g. 248" class="input-modern" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; font-weight:700; color:var(--text-dim);">TOTAL MARKS</label>
+            <input type="number" id="mock-score-total" placeholder="e.g. 300" class="input-modern" style="width:100%;" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-secondary" onclick="closeModal('modal-log-mock')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitMockTestScore()">Calculate & Log Result</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FANCY GLOWING VICTORY CARD MODAL WITH TOP-RIGHT CLOSE BUTTON -->
+  <div class="system-modal" id="modal-share-card">
+    <div class="modal-box share-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag-badge tag-str">OFFICIAL VICTORY CERTIFICATE</span>
+        <button class="btn-del-task" style="font-size:1.3rem; font-weight:800;" onclick="closeModal('modal-share-card')">✕</button>
+      </div>
+      <h2 style="color:var(--text-main); font-size:1.25rem;">SHARE PROGRESS & MOMENTUM</h2>
+      <p style="font-size:0.82rem; color:var(--text-dim);">Download your high-resolution progress card ready for Instagram, X, or LinkedIn.</p>
+
+      <div class="share-card-preview-wrap">
+        <canvas id="victory-card-canvas" width="600" height="750"></canvas>
+      </div>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="downloadVictoryCard()">💾 Download PNG Image</button>
+        <button class="btn btn-secondary" onclick="closeModal('modal-share-card')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 48-HOUR SUDDEN QUEST POOL MANAGER MODAL -->
+  <div class="system-modal" id="modal-quest-pool">
+    <div class="modal-box" style="border-color:var(--crimson); max-width:600px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span class="tag-badge tag-boss">FOCUS SPRINT POOL</span>
+        <button class="btn-del-task" onclick="closeModal('modal-quest-pool')">✕</button>
+      </div>
+      <h2 style="color:var(--crimson); font-size:1.2rem;">CUSTOMIZE FOCUS CHALLENGE POOL</h2>
+      <p style="font-size:0.82rem; color:var(--text-dim);">The system sounds an alert periodically with a surprise high-priority task from this pool.</p>
+
+      <div style="display:flex; gap:6px; margin: 10px 0;">
+        <input type="text" id="new-custom-quest-input" placeholder="e.g. 30 Push-ups / Solve 2 Hard Problems / Review Notes" class="input-modern" style="flex:1;" />
+        <button class="btn btn-primary" onclick="addCustomPoolQuest()">+ Add</button>
+      </div>
+
+      <div style="max-height: 220px; overflow-y:auto; border:1px solid var(--border-subtle); border-radius:8px; padding:8px;" id="custom-quest-list"></div>
+      
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+        <button class="btn btn-ghost btn-sm" onclick="resetQuestPoolToDefault()">Restore Defaults</button>
+        <button class="btn btn-primary btn-sm" onclick="closeModal('modal-quest-pool')">Save & Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 48-HOUR EMERGENCY ACTIVE MODAL -->
+  <div class="system-modal" id="modal-emergency">
+    <div class="modal-box" style="border-color:var(--crimson); box-shadow:0 0 35px var(--crimson-glow);">
+      <h2 style="color:var(--crimson); font-size:1.2rem;" id="modal-emergency-title">🚨 48-HR FOCUS CHALLENGE ACTIVE</h2>
+      <p id="emergency-desc" style="font-size:0.95rem; color:var(--text-main); font-weight:600; margin:8px 0;"></p>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--gold);" id="emergency-timer">30:00</div>
+      <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
+        <button class="btn btn-primary" onclick="completeEmergencyQuest()">CHALLENGE COMPLETED (+100 XP)</button>
+        <button class="btn btn-ghost" onclick="closeModal('modal-emergency')">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUTINE PRESETS MODAL -->
+  <div class="system-modal" id="modal-presets">
+    <div class="modal-box" style="border-color:var(--cyan);">
+      <h2 style="color:var(--text-main); font-size:1.2rem;">LOAD OPTIMIZED ROUTINE</h2>
+      <p style="font-size:0.82rem; color:var(--text-dim);">Load battle-tested protocols to maximize discipline and cognitive power.</p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-secondary" style="padding:10px; justify-content:space-between;" onclick="loadPresetSchedule('productivity')">
+          <span>🚀 Universal High-Performance Deep Work</span> <span>[LOAD]</span>
+        </button>
+        <button class="btn btn-secondary" style="padding:10px; justify-content:space-between;" onclick="loadPresetSchedule('student')">
+          <span>📚 Elite Scholar & Competitive Exam Prep</span> <span>[LOAD]</span>
+        </button>
+        <button class="btn btn-secondary" style="padding:10px; justify-content:space-between;" onclick="loadPresetSchedule('fitness')">
+          <span>🏋️ Athlete Hypertrophy & Calisthenics Routine</span> <span>[LOAD]</span>
+        </button>
+        <button class="btn btn-danger" style="padding:10px; justify-content:space-between;" onclick="loadPresetSchedule('blank')">
+          <span>🧹 Blank Slate (Build 100% From Scratch)</span> <span>[LOAD]</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:10px;" onclick="closeModal('modal-presets')">CANCEL</button>
+    </div>
+  </div>
+
+  <!-- COMPLETE ROYAL DEVELOPER DOSSIER MODAL -->
+  <div class="system-modal" id="modal-developer">
+    <div class="dev-modal-box royal-dossier-box">
+      <div class="dev-badge-ai royal-seal-badge">👑 SOVEREIGN ARCHITECT // ATHARVA MARE</div>
+      <button class="dev-close-btn" onclick="closeModal('modal-developer')">✕</button>
+
+      <div class="dev-header-center">
+        <div class="sub-label royal-sub-label">✦ THE ARCHITECT'S CHAMBER ✦</div>
+        <h1 class="dev-hero-title royal-hero-title">ATHARVA PANDHARI MARE</h1>
+        <div class="tagline royal-tagline">Visionary Architect • Lead Systems Engineer • Creator of ARISE OS</div>
+        <div class="royal-badges-row">
+          <span class="royal-pill-badge">👑 CREATOR & FOUNDER</span>
+          <span class="royal-pill-badge">⚡ VERIFIED SOVEREIGN</span>
+          <span class="royal-pill-badge">🏛️ SYSTEM CORE ARCHITECT</span>
+        </div>
+      </div>
+
+      <div class="dev-grid-layout">
+        <!-- LEFT COLUMN: PHOTO & PROFILE -->
+        <div class="dev-left-col">
+          <div class="dev-photo-card royal-photo-frame">
+            <img src="yo.png" id="dev-photo-img" alt="Atharva Pandhari Mare" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'320\' height=\'350\'><rect width=\'100%\' height=\'100%\' fill=\'%231a1510\'/><text x=\'50%\' y=\'45%\' fill=\'%23CBAD8D\' font-family=\'Cinzel, serif\' font-size=\'22\' font-weight=\'bold\' text-anchor=\'middle\'>ATHARVA MARE</text><text x=\'50%\' y=\'55%\' fill=\'%23A48374\' font-family=\'sans-serif\' font-size=\'13\' text-anchor=\'middle\'>SOVEREIGN CREATOR</text></svg>'">
+            <div class="dev-photo-overlay">SYS.VER // 2026<br>ROOT: ATHARVA</div>
+            <div class="dev-photo-bottom-tag">STATUS: SOVEREIGN<br>AUTHORITY: ROOT</div>
+          </div>
+          <div class="dev-name-card royal-name-card">
+            <h2>Atharva Pandhari Mare <span style="font-size:1.2rem; color:var(--gold);">👑</span></h2>
+            <div class="dev-divider-line royal-divider"></div>
+            <div class="dev-role">Systems Architect • Fullstack Engineer • AI Specialist • Polymath</div>
+            <div class="dev-motto royal-motto">
+              <span>⚡ “Forging tools that demand human greatness.”</span>
+            </div>
+          </div>
+
+          <!-- ROYAL SOVEREIGN CONSOLE ACCESS GATEWAY -->
+          <div class="royal-console-cta-wrap">
+            <button class="royal-btn-console" onclick="openDevConsoleWithAuth()" title="Restricted Sovereign Command Center">
+              <span>👑</span> ACCESS DEVELOPER COMMAND CONSOLE
+            </button>
+            <span class="royal-cta-sub">Passphrase Protected • Atharva Mare Sovereign Rights</span>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: QUOTE, STATS, STACK & CORE DIRECTIVES -->
+        <div class="dev-right-col">
+          <div class="dev-quote-glance-row">
+            <div class="dev-quote-box royal-quote-box">
+              <span class="q-mark q-left" style="color:var(--gold);">“</span>
+              <p>We do not build software to simply kill time.<br>We forge operating systems that demand <strong>UNYIELDING EXCELLENCE</strong> from the human spirit.</p>
+              <span class="q-mark q-right" style="color:var(--gold);">”</span>
+            </div>
+            <div class="dev-glance-box royal-glance-box">
+              <div class="glance-header" style="color:var(--gold);">
+                <span>👑 OPERATIONAL STANDARDS</span>
+              </div>
+              <div class="glance-item"><span class="lbl">PROJECTS CRAFTED</span><span class="val" style="color:var(--gold);">12+</span></div>
+              <div class="glance-item"><span class="lbl">CODE ARCHITECTURE</span><span class="val">15K+</span></div>
+              <div class="glance-item"><span class="lbl">STANDARDS & PRECISION</span><span class="val" style="color:var(--emerald);">100%</span></div>
+              <div class="glance-badge-green" style="background:rgba(203,173,141,0.15); border-color:var(--gold); color:var(--gold);">Master Systems Architect ✦ 👑</div>
+            </div>
+          </div>
+
+          <div class="dev-expertise-box royal-panel-box">
+            <h4 style="color:var(--gold); display:flex; align-items:center; gap:6px;"><span>⚔️</span> MASTER COMBAT TECH STACK</h4>
+            <div class="tech-tags-grid">
+              <span class="tech-tag" style="border-color:var(--gold);">⚡ Vanilla JS ES6+</span>
+              <span class="tech-tag" style="border-color:var(--gold);">🌐 Supabase Realtime</span>
+              <span class="tech-tag" style="border-color:var(--gold);">🎨 Ultra Luxury CSS3</span>
+              <span class="tech-tag" style="border-color:var(--gold);">🎧 Web Audio API Synthesizer</span>
+              <span class="tech-tag">🧠 AI Engineering</span>
+              <span class="tech-tag">📱 Responsive PWA</span>
+              <span class="tech-tag">📊 Canvas High-DPI 2D</span>
+              <span class="tech-tag">🛡️ Cryptographic Auth</span>
+            </div>
+          </div>
+
+          <div class="dev-what-box royal-panel-box">
+            <h4 style="color:var(--gold); display:flex; align-items:center; gap:6px;"><span>🏛️</span> CORE ARCHITECTURAL DIRECTIVES</h4>
+            <div class="what-cards-grid">
+              <div class="what-card royal-mini-card">
+                <div class="icon">👑</div>
+                <div class="title">Sovereignty</div>
+                <div class="desc">Root developer authority & global telemetry</div>
+              </div>
+              <div class="what-card royal-mini-card">
+                <div class="icon">⚡</div>
+                <div class="title">Zero-Lag</div>
+                <div class="desc">Zero bloat, instant reactive performance</div>
+              </div>
+              <div class="what-card royal-mini-card">
+                <div class="icon">⚔️</div>
+                <div class="title">Accountability</div>
+                <div class="desc">Synchronous multiplayer focus pressure</div>
+              </div>
+              <div class="what-card royal-mini-card">
+                <div class="icon">✨</div>
+                <div class="title">Aesthetics</div>
+                <div class="desc">Executive luxury paired with Solo Leveling grit</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top:12px; padding:10px; background:rgba(203,173,141,0.08); border-radius:8px; border:1px solid rgba(203,173,141,0.25);">
+            <div style="font-size:0.75rem; font-weight:800; color:var(--gold); letter-spacing:2px; margin-bottom:4px; text-transform:uppercase;">Official Architect Correspondence</div>
+            <a href="mailto:mareatharva10@gmail.com" class="dev-social-link" style="color:var(--gold); font-weight:700;">📬 mareatharva10@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- READ-ONLY ARCHIVE SNAPSHOT MODAL -->
+  <div class="system-modal" id="modal-archive-viewer">
+    <div class="modal-box" style="max-width:850px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <span class="tag-badge tag-int" id="archive-modal-badge">ARCHIVE RECORD</span>
+          <h2 style="font-size:1.25rem; margin-top:4px;" id="archive-modal-title">Week Performance Snapshot</h2>
+        </div>
+        <button class="btn-del-task" style="font-size:1.2rem;" onclick="closeModal('modal-archive-viewer')">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-dim);" id="archive-modal-subtitle">Historical completion report (Read-Only Mode).</p>
+      
+      <div id="archive-modal-content" style="max-height:60vh; overflow-y:auto; margin:12px 0;"></div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('modal-archive-viewer')">Close Viewer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLAN DETAIL & ROSTER MODAL -->
+  <div class="system-modal" id="modal-clan-detail">
+    <div class="modal-box" style="max-width:680px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <span class="tag-badge tag-str">CLAN COMMAND ROSTER</span>
+          <h2 id="clan-detail-name" style="font-size:1.3rem; margin-top:4px;">Clan Name</h2>
+        </div>
+        <button class="btn-del-task" style="font-size:1.2rem;" onclick="closeClanDetail()">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px; margin:8px 0;">
+        <div class="mini-chip">
+          <span class="chip-lbl">INVITE CODE</span>
+          <span class="chip-val" id="clan-detail-invite" style="font-family:var(--font-mono); color:var(--gold);">CLAN-0000</span>
+        </div>
+        <div class="mini-chip">
+          <span class="chip-lbl">MEMBERS</span>
+          <span class="chip-val" id="clan-detail-members-count">1</span>
+        </div>
+        <div class="mini-chip">
+          <span class="chip-lbl">TOTAL XP</span>
+          <span class="chip-val" id="clan-detail-total-xp" style="color:var(--gold);">0</span>
+        </div>
+        <div class="mini-chip">
+          <span class="chip-lbl">STUDY HOURS</span>
+          <span class="chip-val" id="clan-detail-study-hours" style="color:var(--emerald);">0.0h</span>
+        </div>
+      </div>
+
+      <div class="table-container" style="max-height:260px; overflow-y:auto;">
+        <table class="data-table" style="min-width:480px; font-size:0.82rem;">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Member</th>
+              <th>Role</th>
+              <th>XP</th>
+              <th>Focus</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody id="clan-detail-members-list"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+        <button class="btn btn-secondary btn-sm" onclick="copyActiveClanCode()">📋 Copy Invite Code</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-danger btn-sm" onclick="if(activeDetailClanCode) leaveClan(activeDetailClanCode)">Leave Clan</button>
+          <button class="btn btn-primary btn-sm" onclick="closeClanDetail()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RADIANT GOLDEN GLOW FEEDBACK MODAL -->
+  <div class="system-modal" id="modal-feedback">
+    <div class="feedback-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag-badge tag-per">USER FEEDBACK</span>
+        <button class="btn-del-task" onclick="closeModal('modal-feedback')">✕</button>
+      </div>
+      <h2 style="color:var(--text-main); font-size:1.35rem; font-weight:800;">SHARE YOUR EXPERIENCE</h2>
+      <p style="font-size:0.84rem; color:var(--text-dim);">Your ratings & suggestions help continuously shape and refine ARISE.</p>
+      
+      <form id="feedback-form" onsubmit="handleFormSubmitStart(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="star-rating-box">
+          <span style="font-size:0.75rem; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;">Rate Your Experience</span>
+          <div id="star-rating-container" class="stars-flex-row">
+            <span class="star" onclick="setStarRating(1)">★</span>
+            <span class="star" onclick="setStarRating(2)">★</span>
+            <span class="star" onclick="setStarRating(3)">★</span>
+            <span class="star" onclick="setStarRating(4)">★</span>
+            <span class="star" onclick="setStarRating(5)">★</span>
+          </div>
+          <span id="star-rating-label" style="font-family:inherit; font-size:0.82rem; color:var(--gold); font-weight:800;">⭐⭐⭐⭐⭐ (5/5 Stars)</span>
+        </div>
+
+        <input type="text" id="fb-name" placeholder="Your Name" required class="input-modern" />
+        <input type="email" id="fb-email" placeholder="Your Email Address" required class="input-modern" />
+        <textarea id="fb-message" placeholder="What features do you love? What would make this system even better for your daily life?..." required class="journal-box" style="height:110px;"></textarea>
+        
+        <button type="submit" id="btn-submit-fb" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px; font-size:0.9rem;">
+          🚀 Submit Feedback
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+</body>
+</html>
