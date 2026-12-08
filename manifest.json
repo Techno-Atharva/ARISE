@@ -1,0 +1,23 @@
+{
+  "name": "ARISE OS — Personal Performance & Academic OS",
+  "short_name": "ARISE OS",
+  "description": "High-performance academic, focus, habit, and community operating system.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05070e",
+  "theme_color": "#05070e",
+  "icons": [
+    {
+      "src": "./logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
